@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fan Project – Facilito Tour GC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: black;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: white;
+      color: black;
+      font-weight: bold;
+    }
+
+    #pantallaColor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>FAN PROJECT – FACILITO TOUR</h1>
+
+  <p>
+    Cuando suene <strong>Inestable</strong> o <strong>Lip Sync</strong>,
+    entra en esta web y pulsa el botón.
+  </p>
+
+  <p>
+    Levanta el móvil con el color que te toque 💙💛
+  </p>
+
+  <button onclick="mostrarColor()">TU COLOR</button>
+
+  <div id="pantallaColor"></div>
+
+  <script>
+    function mostrarColor() {
+      const colores = [
+        { nombre: "AZUL", valor: "#0057ff" },
+        { nombre: "AMARILLO", valor: "#ffd500" }
+      ];
+
+      const elegido = colores[Math.floor(Math.random() * colores.length)];
+      const pantalla = document.getElementById("pantallaColor");
+
+      pantalla.style.backgroundColor = elegido.valor;
+      pantalla.textContent = elegido.nombre;
+      pantalla.style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
